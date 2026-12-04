@@ -37,6 +37,11 @@ docker exec jenkins cat /var/jenkins_home/secrets/initialAdminPassword
 Depois disso: "Install suggested plugins" (padrão, deixa instalar tudo),
 cria seu usuário admin, e pronto.
 
+**Gere um API Token** (opcional, só se quiser que eu crie o Job e dispare
+o build por você, sem precisar fazer isso pela tela): clica no seu nome
+(canto superior direito) → **Configure** → **API Token** → **Add new
+Token** → copia o valor. Me passa esse token + seu nome de usuário.
+
 ## 3) Subir este repositório pro GitHub
 
 O Jenkins vai precisar puxar o código de algum lugar — mais simples usar
@@ -59,9 +64,11 @@ de nome/e-mail que já fizemos.)
 
 ## 4) Implemente o `Jenkinsfile`
 
-Também já está na raiz, com o enunciado. Depois de escrever e dar push,
-no painel do Jenkins:
+Também já está na raiz, com o enunciado (`agent any` — o SDK do .NET já
+foi instalado direto dentro do container do Jenkins, não precisa de
+"Docker dentro do Docker"). Depois de escrever e dar push, criar o Job:
 
+**Pela tela** (recomendado pelo menos essa primeira vez, pra ver como é):
 1. "New Item" → nome (ex: `ola-docker-ci`) → tipo **Pipeline**.
 2. Na configuração do job, em "Pipeline" → "Definition": escolhe
    **"Pipeline script from SCM"** → SCM: **Git** → cola a URL do seu
@@ -70,11 +77,16 @@ no painel do Jenkins:
 4. Acompanha o log do build (link "Console Output") — deve mostrar o
    `dotnet build` e `dotnet test` rodando, com o resultado dos testes.
 
+**Ou automatizado**: se você gerou o API Token no passo 2, me avisa que
+eu crio o Job e disparo o "Build Now" via API do Jenkins, sem precisar
+clicar em nada — você só confere o resultado depois.
+
 ## TODO
 
 - [ ] `Dockerfile` — build multi-stage.
 - [ ] `docker build` + `docker run` funcionando.
 - [ ] Jenkins rodando em `http://localhost:8080`.
+- [ ] Usuário admin criado (assistente inicial completo).
 - [ ] Repositório no GitHub, com `git push` feito.
 - [ ] `Jenkinsfile` — pipeline com stages de Checkout/Build/Test.
 - [ ] Job criado no Jenkins, "Build Now" passando verde.
