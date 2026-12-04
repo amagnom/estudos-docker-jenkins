@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="OlaDocker.Tests/OlaDocker.Tests.csproj" />
+  <Project Path="OlaDocker/OlaDocker.csproj" />
+</Solution>
