@@ -1,0 +1,12 @@
+// EXERCÍCIO 3 — um segundo pipeline, bem mais simples: só Checkout + Build
+// (sem Test). O objetivo aqui não é a sintaxe (você já viu no Jenkinsfile
+// original) — é praticar o processo de CRIAR um Job novo no Jenkins
+// do zero, pela tela, sem ajuda.
+//
+// Escreva só 2 stages:
+//
+// 1) 'Checkout' — com "checkout scm" dentro (igual o outro Jenkinsfile).
+// 2) 'Build' — com "sh 'dotnet build EstudosDockerJenkins.slnx --configuration Release'".
+//
+// "agent any" no topo do pipeline (igual o outro — o SDK já está
+// instalado no próprio Jenkins).
