@@ -10,3 +10,20 @@
 //
 // "agent any" no topo do pipeline (igual o outro — o SDK já está
 // instalado no próprio Jenkins).
+
+pipeline{
+
+	agent any
+	stages {
+		stage('Checkout') {
+			steps {
+				checkout scm
+			}
+		}
+		stage('Build') {
+			steps {
+				sh 'dotnet build EstudosDockerJenkins.slnx --configuration Release'
+			}
+		}
+	}
+}
