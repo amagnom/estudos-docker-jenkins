@@ -1,0 +1,20 @@
+services:
+  api:
+    build: .
+    environment:
+      # Essa é a parte que você queria ver: a connection string NÃO está
+      # hardcoded em lugar nenhum do código — ela é injetada aqui, de
+      # fora, só nesse ambiente. E repare o "Server=db": "db" é o NOME
+      # do serviço abaixo, não "localhost" — dentro da rede que o
+      # docker-compose cria, cada serviço enxerga o outro pelo próprio nome.
+      - MINHA_CONEXAO=Server=db;Database=Teste;User=sa;Password=SenhaForte123!;TrustServerCertificate=True
+    depends_on:
+      - db
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=SenhaForte123!
+    ports:
+      - "1433:1433"
