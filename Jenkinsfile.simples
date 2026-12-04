@@ -22,7 +22,10 @@ pipeline{
 		}
 		stage('Build') {
 			steps {
-				sh 'dotnet build EstudosDockerJenkins.slnx --configuration Release'
+				// "bat" (não "sh") porque este Job roda no Jenkins nativo,
+				// direto no Windows — "sh" é um shell Linux/Unix, que não
+				// existe aqui. "bat" roda o comando como no cmd.exe.
+				bat 'dotnet build EstudosDockerJenkins.slnx --configuration Release'
 			}
 		}
 	}
